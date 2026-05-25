@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PetzThumbnailer")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b65012927495e8626ea38c276a9baa7d1718dcd4")]
 [assembly: System.Reflection.AssemblyProductAttribute("PetzThumbnailer")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PetzThumbnailer")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

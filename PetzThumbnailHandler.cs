@@ -1,17 +1,16 @@
+using System;
 using AsmResolver;
 using AsmResolver.IO;
 using AsmResolver.PE.Win32Resources;
 using Kaitai;
-using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
+using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
-using static System.Drawing.Imaging.ImageLockMode;
-using static System.Drawing.Imaging.PixelFormat;
 
 namespace PetzThumbnails
 {
@@ -37,11 +36,11 @@ namespace PetzThumbnails
                     mem.Write(buffer, 0, 13704);
                     var bitmap = new Bitmap(mem);
                     var transcolor = bitmap.Palette.Entries[253];
-                    bitmap.MakeTransparent(transcolor);
-                    return width > bitmap.Width ? Helper.ResizeBitmap(bitmap) : bitmap;
+                    var bmp = Helper.MakeTransparent(bitmap, transcolor);
+                    return width > bitmap.Width ? Helper.ResizeBitmap(bmp) : bmp;
                 }
             }
-            catch (Exception e)
+            catch
             {
                 SelectedItemStream.Seek(-13704, SeekOrigin.End);
                 using (var mem = new MemoryStream())
@@ -50,8 +49,8 @@ namespace PetzThumbnails
                     SelectedItemStream.CopyTo(mem);
                     var bitmap = new Bitmap(mem);
                     var transcolor = bitmap.Palette.Entries[253];
-                    bitmap.MakeTransparent(transcolor);
-                    return width > bitmap.Width ? Helper.ResizeBitmap(bitmap) : bitmap;
+                    var bmp = Helper.MakeTransparent(bitmap, transcolor);
+                    return width > bitmap.Width ? Helper.ResizeBitmap(bmp) : bmp;
                 }
             }
             finally
@@ -63,10 +62,10 @@ namespace PetzThumbnails
 
     public class Helper
     {
-        public static readonly Bitmap palette = new Bitmap(Assembly.GetExecutingAssembly().GetManifestResourceStream("PetzThumbnails.PALETTE.bmp"));
+        public static readonly Bitmap palette = new Bitmap(Assembly.GetExecutingAssembly().GetManifestResourceStream("PetzThumbnailer.PETZ.bmp"));
 
         public static readonly Bitmap babyzpalette =
-            new Bitmap(Assembly.GetExecutingAssembly().GetManifestResourceStream("PetzThumbnails.BABYZ.bmp"));
+            new Bitmap(Assembly.GetExecutingAssembly().GetManifestResourceStream("PetzThumbnailer.BABYZ.bmp"));
         public static Bitmap GetThumbnail(byte[] bytes, string type, uint width)
         {
             var flhname = "restinga";
@@ -107,7 +106,7 @@ namespace PetzThumbnails
                         kaitaiflh.Frames.First(x => (x.Flags & 2) != 0);
             }
 
-            var bitmap = new Bitmap(frame.X2 - frame.X1, frame.Y2 - frame.Y1, Format8bppIndexed);
+            var bitmap = new Bitmap(frame.X2 - frame.X1, frame.Y2 - frame.Y1, PixelFormat.Format8bppIndexed);
 
             int bitmapWidth = bitmap.Width;
             var offset = frame.Offset;
@@ -118,14 +117,14 @@ namespace PetzThumbnails
             int size = bitmapWidth * bitmap.Height;
             flm.RelativeOffset = offset;
             byte[] bmp = flm.ReadSegment((uint)size).ToArray();
-            var thelock = bitmap.LockBits(new Rectangle(0, 0, bitmap.Width, bitmap.Height), WriteOnly, Format8bppIndexed);
+            var thelock = bitmap.LockBits(new Rectangle(0, 0, bitmap.Width, bitmap.Height), ImageLockMode.ReadOnly, PixelFormat.Format8bppIndexed);
             bitmap.Palette = isBabyz ? babyzpalette.Palette : palette.Palette;
             Marshal.Copy(bmp, 0, thelock.Scan0, bmp.Length);
             bitmap.UnlockBits(thelock);
             bitmap.RotateFlip(RotateFlipType.RotateNoneFlipY);
-            bitmap.MakeTransparent(palette.Palette.Entries[253]);
+            var bmp2 = MakeTransparent(bitmap, palette.Palette.Entries[253]);
 
-            return width > bitmap.Width ? Helper.ResizeBitmap(bitmap) : bitmap;
+            return width > bmp2.Width ? ResizeBitmap(bmp2) : bmp2;
         }
 
         public static Bitmap GetBreedThumbnailImage(Stream SelectedItemStream, uint width)
@@ -155,9 +154,10 @@ namespace PetzThumbnails
                 var bitmap = new Bitmap(mem);
                 try
                 {
-                    bitmap.MakeTransparent(bitmap.Palette.Entries[253]);
+                    var bmp2 = MakeTransparent(bitmap, palette.Palette.Entries[0]);
+                    return width > bmp2.Width ? Helper.ResizeBitmap(bmp2) : bmp2;
                 }
-                catch (IndexOutOfRangeException e)
+                catch (IndexOutOfRangeException)
                 {
                     // ok - wrong palette - don't bother making transparent
                 }
@@ -175,6 +175,23 @@ namespace PetzThumbnails
                 g.DrawImage(bitmap, new Rectangle(Point.Empty, scaledbitmap.Size));
                 return scaledbitmap;
             }    
+        }
+
+        public static Bitmap MakeTransparent(Bitmap bitmap, Color transcolor)
+        {
+            var bmp = new Bitmap(bitmap).Clone(new Rectangle(0, 0, bitmap.Width, bitmap.Height), PixelFormat.Format32bppPArgb);
+            for (int x = 0; x < bmp.Width; x++)
+            {
+                for (int y = 0; y < bmp.Height; y++)
+                {
+                    if (bmp.GetPixel(x, y) == transcolor)
+                    {
+                        bmp.SetPixel(x, y, Color.FromArgb(0, 0,0,0)); 
+                    }
+                }
+            }
+
+            return bmp;
         }
     }
 }

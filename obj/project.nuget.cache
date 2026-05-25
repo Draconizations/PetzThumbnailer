@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "riVc83TEfiQ=",
+  "dgSpecHash": "9GxFeiRX5j8=",
   "success": true,
   "projectFilePath": "/home/pals/Documents/Code/csharp/PetzThumbnailer/PetzThumbnailer.csproj",
   "expectedPackageFiles": [
@@ -9,9 +9,12 @@
     "/home/pals/.nuget/packages/asmresolver.pe.file/6.0.0/asmresolver.pe.file.6.0.0.nupkg.sha512",
     "/home/pals/.nuget/packages/asmresolver.pe.win32resources/6.0.0/asmresolver.pe.win32resources.6.0.0.nupkg.sha512",
     "/home/pals/.nuget/packages/kaitaistruct.runtime.csharp/0.11.0/kaitaistruct.runtime.csharp.0.11.0.nupkg.sha512",
-    "/home/pals/.nuget/packages/microsoft.win32.systemevents/11.0.0-preview.4.26230.115/microsoft.win32.systemevents.11.0.0-preview.4.26230.115.nupkg.sha512",
+    "/home/pals/.nuget/packages/microsoft.netframework.referenceassemblies/1.0.3/microsoft.netframework.referenceassemblies.1.0.3.nupkg.sha512",
+    "/home/pals/.nuget/packages/microsoft.netframework.referenceassemblies.net481/1.0.3/microsoft.netframework.referenceassemblies.net481.1.0.3.nupkg.sha512",
+    "/home/pals/.nuget/packages/monomod.backports/1.1.2/monomod.backports.1.1.2.nupkg.sha512",
+    "/home/pals/.nuget/packages/monomod.ilhelpers/1.1.0/monomod.ilhelpers.1.1.0.nupkg.sha512",
     "/home/pals/.nuget/packages/system.drawing.common/11.0.0-preview.4.26230.115/system.drawing.common.11.0.0-preview.4.26230.115.nupkg.sha512",
-    "/home/pals/.nuget/packages/microsoft.aspnetcore.app.ref/10.0.4/microsoft.aspnetcore.app.ref.10.0.4.nupkg.sha512"
+    "/home/pals/.nuget/packages/system.valuetuple/4.5.0/system.valuetuple.4.5.0.nupkg.sha512"
   ],
   "logs": []
 }
