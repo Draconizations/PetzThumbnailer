@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+
+if [[ "$*" =~ "PetzThumbnailer.exe" ]]; then
+   	/usr/bin/bwrap --ro-bind "/etc" "/etc" "$@"
+else
+	/usr/bin/bwrap "$@"
+fi
