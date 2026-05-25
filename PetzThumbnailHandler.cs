@@ -154,7 +154,7 @@ namespace PetzThumbnails
                 var bitmap = new Bitmap(mem);
                 try
                 {
-                    var bmp2 = MakeTransparent(bitmap, palette.Palette.Entries[0]);
+                    var bmp2 = MakeTransparent(bitmap, palette.Palette.Entries[253]);
                     return width > bmp2.Width ? Helper.ResizeBitmap(bmp2) : bmp2;
                 }
                 catch (IndexOutOfRangeException)
