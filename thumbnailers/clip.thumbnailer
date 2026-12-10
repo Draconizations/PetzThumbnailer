@@ -1,4 +1,0 @@
-[Thumbnailer Entry]
-TryExec=/home/pals/.local/bin/clip-thumbnailer
-Exec=/home/pals/.local/bin/clip-thumbnailer %i %o
-MimeType=application/x-clip;
